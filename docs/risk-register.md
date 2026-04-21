@@ -1,0 +1,13 @@
+# Risk Register
+
+| Category   | Risk | Description | Likelihood | Impact | Detection Signal | Mitigation |
+|------------|------|-------------|------------|--------|------------------|------------|
+| Bias | Retrieval bias | Retrieved context may overrepresent certain document phrasing or perspectives in the corpus | Medium | Medium | Retrieval content review, groundedness complaints | Expand corpus diversity, review retrieval outputs, evaluate response patterns on broader query sets |
+| Robustness | High latency | Generation latency is often large and variable, reducing usability | High | High | P95 latency, end-to-end latency histogram | Add caching, batching, routing, and latency monitoring |
+| Robustness | Grounding failure | Retrieved chunks may be incomplete or weakly aligned to the query | Medium | High | Error types, low retrieval quality, answer complaints | Improve chunking, reranking, top-k tuning, and groundedness checks |
+| Robustness | Drift | Input distribution shifts over time, reducing retrieval quality and increasing downstream errors | High | High | PSI values, query length shift, retrieval score decline | Track PSI, monitor query distribution, retrain or adjust retrieval strategy |
+| Robustness | Request anomalies | Sudden unusual latency, unusual retrieval result counts, or abnormal query patterns may indicate degraded behavior | Medium | Medium | Anomaly summary, latency outliers, retrieval anomalies | Add anomaly detection, alert review, isolate affected inputs |
+| Privacy | Sensitive data exposure | If future corpora include sensitive data, retrieval may expose information unintentionally | Low | High | Corpus review, document approval workflow | Restrict document sources, apply access controls, and avoid ingesting PII-sensitive content |
+| Privacy | Log leakage | Query and response logs may contain content that should not be retained broadly | Medium | Medium | Log review, audit checks | Minimize log content, redact sensitive fields, set retention rules |
+| Compliance | Policy misuse | Model may be used outside intended educational scope | Medium | High | Usage review, governance review | Clearly document out-of-scope use, add usage policy and human review requirements |
+| Compliance | Unsupported high-stakes use | Users may rely on outputs for legal, medical, or financial decisions | Medium | High | Governance review, escalation events | Explicit disclaimers, usage restrictions, and escalation to human experts |

@@ -1,0 +1,569 @@
+{
+  "total_records": 300,
+  "flagged_records": 72,
+  "flag_rate": 0.24,
+  "flags": [
+    {
+      "index": 5,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 573.8803208931965,
+      "retrieval_result_count": 3,
+      "failure_type": "generation_error",
+      "query_length_tokens": 11,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 12,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 511.0734899461633,
+      "retrieval_result_count": 3,
+      "failure_type": "none",
+      "query_length_tokens": 8,
+      "reasons": [
+        "high_latency"
+      ]
+    },
+    {
+      "index": 13,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 509.4207422336045,
+      "retrieval_result_count": 3,
+      "failure_type": "none",
+      "query_length_tokens": 10,
+      "reasons": [
+        "high_latency"
+      ]
+    },
+    {
+      "index": 16,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 170.81226060139937,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 21,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 401.7998659658493,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 25,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 419.2901326930393,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 34,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 515.6049344521831,
+      "retrieval_result_count": 4,
+      "failure_type": "none",
+      "query_length_tokens": 9,
+      "reasons": [
+        "high_latency"
+      ]
+    },
+    {
+      "index": 40,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 612.7155188247592,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 9,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 43,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 155.785540125923,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 46,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 428.8654335915976,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 59,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 472.08878673262103,
+      "retrieval_result_count": 4,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 8,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 61,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 383.29308039668166,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 66,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 630.6973437743196,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 12,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 72,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 411.62471352016587,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 11,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 75,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 379.0472372917416,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 77,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 430.2110090833761,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 80,
+      "query": "What are the advantages of RAG over fine-tuning?",
+      "latency": 158.1178359129859,
+      "retrieval_result_count": 3,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 8,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 89,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 419.43896298686803,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 90,
+      "query": "What is retrieval-augmented generation?",
+      "latency": 17.627580276120838,
+      "retrieval_result_count": 2,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 6,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 103,
+      "query": "What are the limitations of RAG systems?",
+      "latency": 174.34947558936702,
+      "retrieval_result_count": 3,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 116,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 155.85865484247645,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 8,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 119,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 626.4823793459394,
+      "retrieval_result_count": 2,
+      "failure_type": "generation_error",
+      "query_length_tokens": 9,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 120,
+      "query": "What are the limitations of RAG systems?",
+      "latency": 170.43229178133228,
+      "retrieval_result_count": 2,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 6,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 131,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 400.1809547298202,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 135,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 519.9499366699414,
+      "retrieval_result_count": 4,
+      "failure_type": "none",
+      "query_length_tokens": 7,
+      "reasons": [
+        "high_latency"
+      ]
+    },
+    {
+      "index": 138,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 421.73916034896286,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 12,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 146,
+      "query": "Give a short evidence-grounded explanation of why retrieval quality matters for generation quality.",
+      "latency": 115.91982501353104,
+      "retrieval_result_count": 3,
+      "failure_type": "none",
+      "query_length_tokens": 15,
+      "reasons": [
+        "long_query"
+      ]
+    },
+    {
+      "index": 148,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 612.9421899128472,
+      "retrieval_result_count": 3,
+      "failure_type": "generation_error",
+      "query_length_tokens": 12,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 153,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 176.83808204897267,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 156,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 147.60741927899292,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 11,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 158,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 405.19630121556264,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 159,
+      "query": "What are the main components of a RAG system?",
+      "latency": 177.2424092038486,
+      "retrieval_result_count": 3,
+      "failure_type": "transient_timeout",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 166,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 173.1383960577874,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 167,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 167.03103935568083,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 169,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 644.6439720436038,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 10,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 171,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 422.870835271451,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 175,
+      "query": "Summarize the main components of a RAG system.",
+      "latency": 504.0108040681755,
+      "retrieval_result_count": 3,
+      "failure_type": "none",
+      "query_length_tokens": 10,
+      "reasons": [
+        "high_latency"
+      ]
+    },
+    {
+      "index": 178,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 405.2595638559727,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 184,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 666.754147211281,
+      "retrieval_result_count": 2,
+      "failure_type": "generation_error",
+      "query_length_tokens": 9,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 190,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 396.2127652496537,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 11,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 198,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 433.2082697847231,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 199,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 614.6109704775502,
+      "retrieval_result_count": 2,
+      "failure_type": "generation_error",
+      "query_length_tokens": 11,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 200,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 402.8139738617341,
+      "retrieval_result_count": 3,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 9,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 201,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 615.9177197305785,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 9,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 206,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 417.58301190326347,
+      "retrieval_result_count": 4,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 12,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 213,
+      "query": "Why can RAG fail even when relevant information exists?",
+      "latency": 159.77480030042233,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 10,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 215,
+      "query": "How should an agent use retrieval in a multi-step workflow?",
+      "latency": 401.7582114038392,
+      "retrieval_result_count": 2,
+      "failure_type": "possible_generation_or_grounding_failure",
+      "query_length_tokens": 12,
+      "reasons": [
+        "error_case"
+      ]
+    },
+    {
+      "index": 217,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 646.9015207115249,
+      "retrieval_result_count": 3,
+      "failure_type": "generation_error",
+      "query_length_tokens": 10,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 222,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 595.2728220183956,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 10,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    },
+    {
+      "index": 225,
+      "query": "Explain what retrieval-augmented generation is and summarize its main benefit.",
+      "latency": 645.3183108940624,
+      "retrieval_result_count": 4,
+      "failure_type": "generation_error",
+      "query_length_tokens": 12,
+      "reasons": [
+        "high_latency",
+        "error_case"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+
+---
+
+# `logs/audit-trail.json`
+
+```json
+[
+  {
+    "timestamp_utc": "2026-04-21T01:45:00Z",
+    "event_type": "model_version_registered",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "rag_pipeline",
+    "details": {
+      "generator_model": "qwen2.5:7b",
+      "embedding_model": "all-MiniLM-L6-v2",
+      "chunk_size": 512,
+      "chunk_overlap": 80,
+      "top_k": 3
+    },
+    "approval_status": "approved_for_course_project_use"
+  },
+  {
+    "timestamp_utc": "2026-04-21T02:00:00Z",
+    "event_type": "monitoring_rollout",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "monitoring",
+    "details": {
+      "service": "FastAPI + Prometheus metrics endpoint",
+      "collector": "Prometheus",
+      "dashboard": "Grafana",
+      "key_metrics": [
+        "ml_requests_total",
+        "ml_request_latency_seconds",
+        "rag_retrieval_latency_seconds",
+        "ml_errors_total"
+      ]
+    },
+    "approval_status": "approved"
+  },
+  {
+    "timestamp_utc": "2026-04-21T02:22:00Z",
+    "event_type": "monitoring_simulation_run",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "monitoring",
+    "details": {
+      "total_requests": 300,
+      "success_count": 238,
+      "error_count": 62,
+      "traffic_type": "simulated replay"
+    },
+    "intervention": "none"
+  },
+  {
+    "timestamp_utc": "2026-04-21T02:35:00Z",
+    "event_type": "drift_analysis_run",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "drift_detection",
+    "details": {
+      "method": "PSI",
+      "most_drifted_feature": "query_length_tokens",
+      "window_3_psi": 2.8664,
+      "retrieval_score_psi_window_3": 2.2068
+    },
+    "intervention": "recommend_retrieval_optimization_and_adaptive_chunking"
+  },
+  {
+    "timestamp_utc": "2026-04-21T02:40:00Z",
+    "event_type": "anomaly_detection_run",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "anomaly_detection",
+    "details": {
+      "method": "rule_based_thresholding",
+      "total_records": 300,
+      "flagged_records": 72,
+      "flag_rate": 0.24
+    },
+    "intervention": "flagged_outliers_for_review"
+  },
+  {
+    "timestamp_utc": "2026-04-21T02:50:00Z",
+    "event_type": "ab_test_run",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "ab_test",
+    "details": {
+      "experiment_name": "rag_chunking_ab_test",
+      "variant_A": "chunk_size_256_overlap_50",
+      "variant_B": "chunk_size_512_overlap_80",
+      "requests_A": 148,
+      "requests_B": 152,
+      "success_rate_difference_B_minus_A": 0.0450,
+      "two_sided_p_value": 0.317422
+    },
+    "intervention": "recommend_run_more_data_before_unconditional_rollout"
+  },
+  {
+    "timestamp_utc": "2026-04-21T03:10:00Z",
+    "event_type": "drift_triggered_review",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "governance",
+    "details": {
+      "trigger": "PSI_above_threshold",
+      "threshold": 0.2,
+      "affected_features": [
+        "query_length_tokens",
+        "retrieval_score",
+        "response_length_tokens"
+      ]
+    },
+    "intervention": "recommend_retraining_or_retrieval_reconfiguration"
+  },
+  {
+    "timestamp_utc": "2026-04-21T03:15:00Z",
+    "event_type": "governance_review_completed",
+    "model_version": "rag_qwen2.5_7b_v1",
+    "component": "governance",
+    "details": {
+      "documents_completed": [
+        "model-card.md",
+        "risk-register.md",
+        "risk-matrix.md",
+        "governance-review.md",
+        "cto-memo.md"
+      ]
+    },
+    "approval_status": "approved_for_submission"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "experiment_name": "rag_chunking_ab_test",
+  "total_requests": 300,
+  "variants": {
+    "A": {
+      "avg_latency": 84.5392785577089,
+      "latency_ci_95": {
+        "lower": 81.04570688553054,
+        "upper": 88.03285022988726
+      },
+      "success_rate": 0.7905405405405406,
+      "success_rate_ci_95": {
+        "lower": 0.7249807924645699,
+        "upper": 0.8561002886165112
+      },
+      "success_count": 117,
+      "total_requests": 148
+    },
+    "B": {
+      "avg_latency": 346.7079825800107,
+      "latency_ci_95": {
+        "lower": 333.30707065441675,
+        "upper": 360.10889450560467
+      },
+      "success_rate": 0.8355263157894737,
+      "success_rate_ci_95": {
+        "lower": 0.7765927723535345,
+        "upper": 0.8944598592254128
+      },
+      "success_count": 127,
+      "total_requests": 152
+    }
+  },
+  "statistical_evaluation": {
+    "success_rate_difference_B_minus_A": 0.0449857752489331,
+    "two_proportion_z_stat": 0.9997687585965549,
+    "two_sided_p_value": 0.3174224281015754,
+    "latency_difference_ci_95_B_minus_A": {
+      "difference": 262.1687040223018,
+      "lower": 248.3198960062243,
+      "upper": 276.0175120383794
+    }
+  },
+  "recommendation": "run_more_data"
+}
