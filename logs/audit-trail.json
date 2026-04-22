@@ -27,7 +27,7 @@
     "details": {
       "service": "FastAPI + Prometheus metrics endpoint",
       "collector": "Prometheus",
-      "dashboard": "Grafana",
+      "dashboard": "Prometheus-style metrics endpoint",
       "key_metrics": [
         "ml_requests_total",
         "ml_request_latency_seconds",
@@ -44,8 +44,8 @@
     "component": "monitoring",
     "details": {
       "total_requests": 300,
-      "success_count": 238,
-      "error_count": 62,
+      "success_count": 233,
+      "error_count": 67,
       "traffic_type": "simulated replay"
     },
     "intervention": "none"
