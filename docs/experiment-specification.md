@@ -157,3 +157,5 @@ Therefore:
 - Segment A/B analysis by query complexity
 - Use adaptive routing between fast and accurate paths
 - Introduce caching or batching before rolling out Variant B
+
+Final decision: run more data before any production rollout.

@@ -117,3 +117,5 @@ For production deployment, governance should be strengthened through:
 - stronger audit trail requirements
 - human review for high-stakes use cases
 - clearer enforcement of intended-use boundaries
+
+Note: While a Grafana dashboard configuration is included, the primary evidence in this project is based on Prometheus-style metrics endpoint outputs and generated visualizations rather than a full production Grafana UI deployment.

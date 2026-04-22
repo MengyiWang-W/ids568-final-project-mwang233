@@ -12,7 +12,9 @@ The results show a clear trade-off:
 - Variant A is substantially faster
 - Variant B achieves a higher observed success rate
 
-A statistical comparison was included so that the recommendation is based on more than descriptive averages.
+A statistical comparison was included so that the recommendation is based on more than descriptive averages. 
+
+Recommendation: run more data before unconditional rollout.
 
 ---
 

@@ -1,165 +1,152 @@
-# IDS568 Milestone 6 - RAG & Agentic System
+1. Overview
 
-## 1. Overview
+This project implements a production-style Retrieval-Augmented Generation (RAG) system with full operational components.
 
-This project implements a **production-style Retrieval-Augmented Generation (RAG) system** with full operational support, including:
+The system includes:
 
-- Retrieval-Augmented Generation (RAG)
-- Multi-step agent workflow
-- Monitoring & observability
-- A/B testing for model configuration
-- Drift detection (PSI-based)
-- Anomaly detection
-- Governance, audit trail, and risk documentation
+Retrieval-Augmented Generation (RAG)
+Multi-step agent workflow
+Monitoring and observability
+A/B testing for configuration comparison
+Drift detection (PSI-based)
+Anomaly detection
+Governance, audit trail, and risk documentation
 
-All results are generated from **real local execution** using a **7B open-weight model (`qwen2.5:7b`)** served via Ollama.
+All outputs are generated from real local execution using a 7B open-weight model (qwen2.5:7b) served through Ollama.
 
----
-
-## 2. System Architecture
-
-### RAG Pipeline
-
-Documents  
-→ Chunking  
-→ Embedding  
-→ FAISS Index  
-→ Retrieval  
-→ LLM Generation  
-→ Grounded Answer  
-
-### Agent Workflow
-
-Task  
-→ Tool Selection  
-→ Retrieval  
-→ Summarization  
-→ Answer  
-→ Trace Logging  
-
----
-
-## 3. Environment
-
-### Runtime
-- OS: Windows
-- Python: 3.12
-- Shell: PowerShell
-
-### Models
-- Embedding: `sentence-transformers/all-MiniLM-L6-v2`
-- Generator: `qwen2.5:7b`
-
-### Infrastructure
-- Ollama (local LLM server)
-- FAISS vector database
-- FastAPI monitoring service
-
----
-
-## 4. Setup Instructions
-
-```bash
+2. Environment
+Runtime
+OS: Windows
+Shell: PowerShell
+Python: 3.12
+Models
+Embedding model: sentence-transformers/all-MiniLM-L6-v2
+Generator model: qwen2.5:7b
+Infrastructure
+Ollama local LLM server
+FAISS vector index
+FastAPI monitoring service
+3. Setup Instructions
+Install dependencies
 pip install -r requirements.txt
+Install and run model
 ollama pull qwen2.5:7b
 ollama serve
-5. Running the System
+4. Running the System
 RAG Pipeline
 python src/rag/rag_pipeline.py
+
+Generated outputs:
+
+logs/rag_eval_results.json
+logs/chunking_experiment_results.json
 Agent Controller
 python src/agent/agent_controller.py
 
-Outputs:
+Generated outputs:
 
-logs/rag_eval_results.json
 logs/agent_run_summary.json
 logs/agent_traces/
+Monitoring Simulation
+uvicorn src.monitoring.instrumentation:app --port 8010
+python src/monitoring/simulate_traffic.py --base-url http://127.0.0.1:8010 --n 300
+A/B Testing
+python src/ab_test/simulation.py
+Drift Detection
+python src/drift/drift_detection.py
+Anomaly Detection
+python src/drift/anomaly_detection.py
+5. Final RAG Configuration
+Chunk size: 512
+Overlap: 80
+Top-k: 3
+Retriever: FAISS
+Generator: qwen2.5:7b
 6. RAG Evaluation Results
 Precision@k: 0.5667
 Recall@k: 0.7667
-Retrieval latency: 0.0207s
-Generation latency: 177.9963s
-End-to-end latency: 178.017s
+Retrieval latency: 0.0207 seconds
+Generation latency: 177.9963 seconds
+End-to-end latency: 178.017 seconds
 Key Observations
-Retrieval is not a bottleneck
+Retrieval is fast and not a bottleneck
 Generation dominates latency
-Recall > Precision → introduces noise
+Recall is higher than precision, introducing noise
 7. Agent System Results
-All tasks correctly routed to retriever_tool
-1/10 failure (generation timeout)
-Latency range: 110s – 602s
-Average latency: ~241s
-8. Monitoring & Observability
-Start Monitoring Service
-uvicorn src.monitoring.instrumentation:app --port 8010
-Simulate Traffic
-python src/monitoring/simulate_traffic.py --base-url http://127.0.0.1:8010 --n 300
-Monitoring Results
+Tool Usage
+10 out of 10 tasks used the retriever_tool
+Failures
+1 out of 10 tasks resulted in a generation timeout
+Latency
+Fastest: 110.13 seconds
+Slowest: 602.09 seconds
+Average: approximately 241 seconds
+8. Monitoring Results
+Request Summary
 Total requests: 300
-Success: 233
-Error: 67
-Success rate: ~77.7%
+Successful requests: 233
+Failed requests: 67
+Success rate: approximately 77.7%
 Latency Analysis
-Most requests: 300–600 seconds
-Retrieval: negligible latency
-Generation: dominant cost
-
-→ LLM inference is the primary bottleneck
-
+Most requests fall within 300–600 seconds
+Retrieval latency is negligible
+Generation dominates overall latency
 Error Breakdown
 transient_timeout: 15
 generation_error: 20
 possible_generation_or_grounding_failure: 32
 
-→ Failures are dominated by generation and grounding issues
+Failures are primarily related to generation and grounding.
 
-9. A/B Testing
-python src/ab_test/simulation.py
-Results
-Success-rate difference: 0.0450
-p-value: 0.317422
-Conclusion
-Not statistically significant
+9. A/B Testing Results
+Success-rate difference (B − A): 0.0450
+Two-sided p-value: 0.317422
+Interpretation
+The result is not statistically significant
+Variant B shows directional improvement but higher latency
+Decision
+
 Recommendation: run_more_data
-10. Drift Detection
-python src/drift/drift_detection.py
-Method
-Population Stability Index (PSI)
-Observed Drift
-Query length ↑
-Retrieval score ↓
-Response length ↑
 
-→ Indicates distribution shift
+10. Drift Detection
+
+Significant drift is observed in the following features:
+
+Query length (increasing)
+Retrieval score (decreasing)
+Response length (increasing)
+
+This indicates a meaningful distribution shift.
 
 11. Anomaly Detection
-python src/drift/anomaly_detection.py
-Results
 Total records: 300
-Flagged: 72
+Flagged records: 72
 Flag rate: 24.00%
-Causes
-high latency
-low retrieval count
-generation errors
-long queries
-12. Governance & Audit
+Detected Patterns
+High latency
+Low retrieval count
+Generation errors
+Long queries
+12. Architecture Overview
+RAG Pipeline
 
-The project includes:
+Documents
+→ Chunking
+→ Embedding
+→ FAISS Index
+→ Retrieval
+→ LLM Generation
+→ Grounded Answer
 
-Model card
-Risk register
-Governance review
-CTO memo
-Audit trail logging
+Agent Workflow
 
-Audit logs track:
+Task
+→ Tool Selection
+→ Retrieval
+→ Summarization
+→ Answer
+→ Trace Logging
 
-model versioning
-monitoring rollout
-drift detection triggers
-anomaly detection
-A/B testing decisions
 13. Repository Structure
 src/
   rag/
@@ -170,36 +157,65 @@ src/
 
 logs/
 visualizations/
-
 docs/
+
 README.md
 requirements.txt
-14. Model Deployment Notes
-Model: qwen2.5:7b
-Size: 7B
-Inference: local CPU
-Performance
-100–600s latency
-highly sensitive to prompt length
-impacted by retrieval size
+14. Governance and Audit
+
+The system includes:
+
+Model card
+Governance review
+CTO memo
+Recommendation memo
+Audit trail logging
+
+Audit logs track:
+
+Model versioning
+Monitoring rollout
+Drift detection triggers
+Anomaly detection events
+A/B testing decisions
 15. Limitations
-slow local inference
-no reranking
-small dataset
-simple agent routing
-no streaming
+High generation latency due to local inference
+No reranking in retrieval pipeline
+Small dataset size
+Simple agent routing logic
+Simulated traffic instead of real production data
 16. Failure Analysis
 
 Observed failure:
 
-LLM timeout (~600s)
+LLM timeout at approximately 600 seconds
 
 Insight:
 
-→ Retrieval can succeed while generation fails
-→ Separation between retrieval reliability and generation reliability
+Retrieval can succeed while generation fails
+Retrieval reliability and generation reliability are separate concerns
+17. Lessons Learned
+Retrieval quality directly impacts generation quality
+LLM inference is the main latency bottleneck
+A/B testing requires statistical validation, not just averages
+Systems can degrade under distribution shift even if still functional
+Monitoring and anomaly detection improve operational visibility
+Governance and auditability are necessary for real-world deployment
+18. Final Assessment
 
-17. Reproducibility
+This system demonstrates:
+
+End-to-end RAG pipeline
+Agent-based retrieval workflow
+Monitoring and observability
+Statistical A/B testing
+Drift and anomaly detection
+Governance and audit documentation
+Final Recommendation
+Keep the system as an experimental deployment
+Continue optimization and validation
+Do not deploy in high-stakes production environments yet
+19. Reproducibility
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
 ollama serve
@@ -211,21 +227,4 @@ python src/ab_test/simulation.py
 python src/drift/drift_detection.py
 python src/drift/anomaly_detection.py
 
-All outputs are reproducible locally.
-
-18. Final Assessment
-
-The system demonstrates:
-
-production-style observability
-measurable experimentation (A/B testing)
-drift and anomaly detection
-governance and auditability
-
-However:
-
-generation latency is high
-failure rate is non-trivial
-system is not production-ready
-
-→ Recommended as experimental deployment only
+All results can be reproduced locally.

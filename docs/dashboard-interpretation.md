@@ -101,3 +101,5 @@ However:
 - latency is high  
 - failure rate is non-trivial  
 - system is not production-ready
+
+Additionally, the A/B test result (p = 0.317422) indicates that the observed improvement is not statistically significant, reinforcing the decision to continue experimentation rather than immediate deployment.

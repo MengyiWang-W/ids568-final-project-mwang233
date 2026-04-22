@@ -6,6 +6,11 @@ This project implements a production-style operational framework for a Retrieval
 
 The system is operational and well-instrumented, but the current evidence shows that it is not yet ready for high-stakes production deployment without further optimization and tighter controls. This reflects the broader operational requirements emphasized in the final project: not only building an AI system, but also making it observable, testable, governable, and auditable. 
 
+Monitoring shows 233 successful and 67 failed requests.
+The A/B test result is not statistically significant (p = 0.317422).
+Anomaly detection flagged 72 records (24.00%).
+
+
 ---
 
 ## Key Findings

@@ -46,7 +46,7 @@ Core components:
 - generation latency: 177.9963s  
 
 ### A/B Testing
-
+- observed success-rate difference: 0.0450  
 - p-value: 0.317422  
 - result: not statistically significant  
 - recommendation: run_more_data  
