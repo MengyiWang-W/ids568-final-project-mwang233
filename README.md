@@ -1,4 +1,5 @@
 ## 1. Overview
+The system is structured into modular components with clear responsibilities, enabling monitoring, experimentation, and governance.
 
 This project implements a production-style Retrieval-Augmented Generation (RAG) system with full operational components.
 
@@ -104,9 +105,9 @@ Overlap: 80
 
 Top-k: 3
 
-Retriever: FAISS
+Retriever: FAISS index
 
-Generator: qwen2.5:7b
+Generator: qwen2.5:7b (Ollama)
 
 ## 6. RAG Evaluation Results
 
@@ -127,6 +128,8 @@ Retrieval is fast and not a bottleneck
 Generation dominates latency
 
 Recall is higher than precision, introducing noise
+
+Metrics are collected and monitored through the monitoring module and are used by evaluation, A/B testing, and drift detection components.
 
 ## 7. Agent System Results
 Tool Usage
@@ -174,6 +177,8 @@ generation_error: 20
 possible_generation_or_grounding_failure: 32
 
 Failures are primarily related to generation and grounding.
+
+Monitoring runs as a FastAPI service and continuously collects metrics from the RAG pipeline and agent controller.
 
 ## 9. A/B Testing Results
 
@@ -278,57 +283,82 @@ requirements.txt
 
 ## 14. Component Mapping
 
-Component 1: Monitoring Dashboard
+Component 1: Retrieval System
 
-- dashboards/prometheus.yml
+- Function: retrieve relevant context for queries
+- Code: src/rag/*
 
-- dashboards/grafana_dashboard.json
+- Outputs: logs/rag_eval_results.json
 
-- visualizations/*
+- Metrics: precision@k, recall@k, retrieval latency
 
-- docs/dashboard-interpretation.md
+Component 2: Generation System
 
-Component 2: A/B Testing
+- Function: generate final answers using retrieved context
 
-- src/ab_test/simulation.py
+- Code: src/rag/rag_pipeline.py (LLM stage)
 
-- logs/ab_test_results.json
+- Outputs: logs/agent_run_summary.json
 
-- docs/experiment-specification.md
+- Metrics: generation latency, failure rate
 
-- docs/recommendation-memo.md
+Component 3: Agent Controller
 
-Component 3: Model Card & Governance
+- Function: orchestrate tool usage and workflow routing
 
-- docs/model-card.md
+- Code: src/agent/*
 
-- docs/governance-review.md
+- Outputs: logs/agent_traces/
 
-- docs/cto-memo.md
+- Metrics: tool usage distribution, success rate
 
-- docs/risk-matrix.md
+Component 4: Monitoring System
 
-- docs/risk-register.md
+- Function: collect runtime metrics and system performance
 
-- logs/audit-trail.json
+- Code: src/monitoring/*
 
-Component 4: Drift & Data Integrity
+- Outputs: logs/monitoring_log.json
 
-- src/drift/*
+- Metrics: request count, latency distribution, success rate
 
-- logs/drift_summary.json
+Component 5: A/B Testing System
 
-- logs/anomaly_summary.json
+- Function: compare system variants statistically
 
-- visualizations/drift_*.png
+- Code: src/ab_test/*
 
-- docs/drift-diagnostic-report.md
+- Outputs: logs/ab_test_results.json
 
-Component 5: Risk Assessment
+- Metrics: success rate difference, p-value
 
-- docs/system-boundary-diagram.png
+Component 6: Drift Detection
 
-- docs/lineage-diagram.png
+- Function: detect distribution shifts in queries and outputs
+
+- Code: src/drift/*
+
+- Outputs: logs/drift_summary.json
+
+- Metrics: PSI scores, feature drift trends
+
+Component 7: Anomaly Detection
+
+- Function: flag abnormal system behavior
+
+- Code: src/drift/anomaly_detection.py
+
+- Outputs: logs/anomaly_summary.json
+
+- Metrics: anomaly rate, flagged patterns
+
+Component 8: Governance & Audit
+
+- Function: ensure traceability and documentation
+
+- Docs: docs/*
+
+- Outputs: logs/audit_trail.json
 
 ## 15. Governance and Audit
 
