@@ -276,7 +276,61 @@ README.md
 
 requirements.txt
 
-## 14. Governance and Audit
+## 14. Component Mapping
+
+Component 1: Monitoring Dashboard
+
+- dashboards/prometheus.yml
+
+- dashboards/grafana_dashboard.json
+
+- visualizations/*
+
+- docs/dashboard-interpretation.md
+
+Component 2: A/B Testing
+
+- src/ab_test/simulation.py
+
+- logs/ab_test_results.json
+
+- docs/experiment-specification.md
+
+- docs/recommendation-memo.md
+
+Component 3: Model Card & Governance
+
+- docs/model-card.md
+
+- docs/governance-review.md
+
+- docs/cto-memo.md
+
+- docs/risk-matrix.md
+
+- docs/risk-register.md
+
+- logs/audit-trail.json
+
+Component 4: Drift & Data Integrity
+
+- src/drift/*
+
+- logs/drift_summary.json
+
+- logs/anomaly_summary.json
+
+- visualizations/drift_*.png
+
+- docs/drift-diagnostic-report.md
+
+Component 5: Risk Assessment
+
+- docs/system-boundary-diagram.png
+
+- docs/lineage-diagram.png
+
+## 15. Governance and Audit
 
 The system includes:
 
@@ -302,7 +356,7 @@ Anomaly detection events
 
 A/B testing decisions
 
-## 15. Limitations
+## 16. Limitations
 High generation latency due to local inference
 
 No reranking in retrieval pipeline
@@ -313,7 +367,7 @@ Simple agent routing logic
 
 Simulated traffic instead of real production data
 
-## 16. Failure Analysis
+## 17. Failure Analysis
 
 Observed failure:
 
@@ -325,7 +379,7 @@ Retrieval can succeed while generation fails
 
 Retrieval reliability and generation reliability are separate concerns
 
-## 17. Lessons Learned
+## 18. Lessons Learned
 Retrieval quality directly impacts generation quality
 
 LLM inference is the main latency bottleneck
@@ -338,7 +392,7 @@ Monitoring and anomaly detection improve operational visibility
 
 Governance and auditability are necessary for real-world deployment
 
-## 18. Final Assessment
+## 19. Final Assessment
 
 This system demonstrates:
 
@@ -362,7 +416,7 @@ Continue optimization and validation
 
 Do not deploy in high-stakes production environments yet
 
-## 19. Reproducibility
+## 20. Reproducibility
 pip install -r requirements.txt
 
 ollama pull qwen2.5:7b
